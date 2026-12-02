@@ -4,7 +4,7 @@
   "scripts": {
     "build:l2-table-demo": "vite build --config demos/l2-table/vite.config.js",
     "dev:l2-table-demo": "vite --config demos/l2-table/vite.config.js",
-    "watch:site": "chokidar 'index.html' 'layout.css' 'style.css' 'pigling.png' 'demos/swipe/**/*' 'demos/l2-table/**/*' 'symphony/**/*' --ignore 'demos/l2-table/dist/**' -c 'make build'"
+    "watch:site": "chokidar 'index.html' 'layout.css' 'style.css' 'content/**/*' 'demos/swipe/**/*' 'demos/l2-table/**/*' 'symphony/**/*' --ignore 'demos/l2-table/dist/**' -c 'make build'"
   },
   "dependencies": {
     "@dongjiy/l2-table": "^2.1.4",

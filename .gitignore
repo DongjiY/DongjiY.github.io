@@ -1,3 +1,4 @@
 node_modules/
 demos/l2-table/dist/
 _site/
+.DS_Store

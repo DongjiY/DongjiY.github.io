@@ -19,7 +19,8 @@ build:
 	npm run build:l2-table-demo
 	rm -rf $(SITE_DIR)
 	mkdir -p $(SITE_DIR)/demos
-	cp index.html layout.css style.css pigling.png $(SITE_DIR)/
+	cp index.html layout.css style.css $(SITE_DIR)/
+	cp -R content $(SITE_DIR)/content
 	cp -R demos/swipe $(SITE_DIR)/demos/swipe
 	cp -R demos/l2-table/dist $(SITE_DIR)/demos/l2-table
 	rsync -a --exclude='/concert/template.html' symphony/ $(SITE_DIR)/symphony/
