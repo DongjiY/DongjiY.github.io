@@ -1,9 +1,20 @@
 main {
-  padding: 12px 24px;
   margin: 0 auto;
   max-width: 780px;
   background: white;
   min-height: 100%;
+}
+
+.page-padding-x {
+  padding-inline: 24px;
+}
+
+.page-padding-top {
+  padding-top: 12px;
+}
+
+.page-padding-bottom {
+  padding-bottom: 12px;
 }
 
 body {
@@ -33,7 +44,18 @@ footer {
 @media (max-width: 768px) {
   main {
     max-width: none;
-    padding: 4px 12px;
+  }
+
+  .page-padding-x {
+    padding-inline: 12px;
+  }
+
+  .page-padding-top {
+    padding-top: 4px;
+  }
+
+  .page-padding-bottom {
+    padding-bottom: 4px;
   }
 
   .footer-box {

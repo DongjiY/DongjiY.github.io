@@ -1,5 +1,13 @@
 .content {
+  padding: 0;
+}
+
+.content > .page-padding-bottom {
   padding-bottom: 36px;
+}
+
+.content.concert > .page-padding-x > h1:first-child {
+  margin-top: 0;
 }
 
 .lora-base {
@@ -26,18 +34,43 @@ td {
 }
 
 .breadcrumb {
-  padding-top: 16px;
-  padding-bottom: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  container-type: scroll-state;
+  container-name: breadcrumb;
+}
+
+.breadcrumb-content {
+  padding: 16px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  position: sticky;
-  top: 0;
-  background: white;
+  position: relative;
 }
 
-.breadcrumb p {
+.breadcrumb-content::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 6px;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 12%), transparent);
+  transition: opacity 150ms ease;
+}
+
+@container breadcrumb scroll-state(stuck: top) {
+  .breadcrumb-content::after {
+    opacity: 1;
+  }
+}
+
+.breadcrumb-content p {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
@@ -50,4 +83,10 @@ td {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .breadcrumb-content {
+    padding-inline: 12px;
+  }
 }
