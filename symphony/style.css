@@ -2,6 +2,10 @@
   padding: 0;
 }
 
+.symphony-index {
+  min-height: calc(100lvh + 200px);
+}
+
 .content > .page-padding-bottom {
   padding-bottom: 36px;
 }
@@ -66,6 +70,20 @@ td {
 
 @container breadcrumb scroll-state(stuck: top) {
   .breadcrumb-content::after {
+    opacity: 1;
+  }
+}
+
+@supports not (container-type: scroll-state) {
+  .breadcrumb-content::after {
+    animation: reveal-breadcrumb-shadow linear both;
+    animation-timeline: scroll();
+    animation-range: 0 6px;
+  }
+}
+
+@keyframes reveal-breadcrumb-shadow {
+  to {
     opacity: 1;
   }
 }
